@@ -1,0 +1,3 @@
+{"time": "2026-12-12T15:07:11", "type": "capture", "run": "20261212_150620", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:42:07", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_150620/screen.png"], "output": "연계모니터링관리_사용자매뉴얼_20261212_1542.pptx", "slides": 3, "warnings": []}
+{"time": "2026-12-12T15:42:47", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_150620/screen.png"], "output": "연계모니터링관리_사용자매뉴얼_20261212_1542.pptx", "slides": 3, "warnings": []}

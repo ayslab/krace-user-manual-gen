@@ -1,0 +1,3 @@
+{"time": "2026-12-12T14:47:31", "type": "capture", "run": "20261212_144639", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:02:17", "type": "capture", "run": "20261212_150135", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:39:09", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_150135/screen.png"], "output": "개인정보처리메뉴작업로그_사용자매뉴얼_20261212_1539.pptx", "slides": 3, "warnings": []}

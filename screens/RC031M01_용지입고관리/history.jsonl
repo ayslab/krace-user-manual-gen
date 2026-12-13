@@ -1,0 +1,2 @@
+{"time": "2026-12-13T10:28:27", "type": "capture", "run": "20261213_102827", "mode": "auto_nav", "source": "manual_vdi", "files": ["screen.png"], "status": "ok", "masked": true}
+{"time": "2026-12-13T10:29:21", "type": "build", "spec": "spec.json", "captures": ["captures/20261213_102827/screen.png"], "output": "용지입고 관리_사용자매뉴얼_20261213_1029.pptx", "slides": 3, "warnings": []}

@@ -3,8 +3,9 @@
 업무시스템 화면을 VDI(Horizon) 창에서 자동으로 열고·조회하고·캡처한 뒤, 개인정보를 모자이크하고,
 AI(Claude/Codex 등)가 캡처를 판독해 쓴 명세(`spec.json`)로 양식 PPT를 만든다.
 
-> **이 저장소에는 도구(코드)만 있다.** 운영 화면 캡처, 화면별 명세, 메뉴 목록, 진행 상황·인계 문서(`HANDOFF.md`)는
-> 민감정보라 올리지 않는다. 실제 작업을 이어받으려면 담당자에게 **내부 인계 패키지**(`handover_pack.ps1`로 만든 zip)를 받는다.
+> **이어받는 법**: 이 저장소를 내려받고, 그 폴더를 AI 도구(Claude Code·Codex)로 열어 지시하면 된다.
+> AI는 `AGENTS.md`를 자동으로 읽고 `HANDOFF.md`(진행 상황·확정 결정·제약)를 기준으로 이어서 작업한다.
+> 운영 화면 캡처·PPT는 개인정보 때문에 저장소에 없다 — 필요한 화면은 AI가 VDI에서 다시 캡처한다. 양식 원본 PPT는 담당자에게 받는다.
 
 ## 1. 결과물 형태
 화면 하나당 PPT 3장(양식의 GENERAL 레이아웃):
@@ -33,14 +34,14 @@ AI가 캡처를 보고 spec.json 작성(설명 문장 + 라벨 위치)
 | Windows PowerShell 5.1 (`powershell.exe`) | OCR 전용(pwsh 7에서는 WinRT OCR 로드 실패) |
 | Windows 한국어 OCR | 설정 → 언어 → 한국어 추가. 확인: `powershell.exe -NoProfile -File ocr.ps1 -Path templates\query_btn.png` 가 JSON 출력 |
 | VMware Horizon 클라이언트 | 업무시스템이 열린 VDI 창. **창 크기 1936×1048 기준으로 좌표를 실측**했다 |
-| 양식 원본 PPT | `~\Downloads\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx` (인계 패키지 `_양식원본\`에 포함) |
+| 양식 원본 PPT | `~\Downloads\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx` (저장소에 없음 — 담당자에게 받아 이 위치에 둠) |
 | AI 도구 | 이미지 판독 + 이 PC에서 명령 실행이 가능한 것(Claude Code, Codex 등) |
 
 PowerPoint 없이도 동작한다(검증은 `_build\preview.png` 미리보기로).
 
 ## 4. 빠른 시작
 ```powershell
-# 0) 인계 패키지를 풀고 그 폴더에서 시작. HANDOFF.md를 먼저 읽는다.
+# 0) git clone https://github.com/ayslab/krace-user-manual-gen.git → 그 폴더에서 시작. HANDOFF.md를 먼저 읽는다.
 python vdi_step.py cap t          # 출력 크기가 (1936, 1048)인지 확인
 python vdi_step.py zoom           # VDI 브라우저 배율 75% 확인·맞춤 → "→ OK"
 
@@ -88,21 +89,25 @@ python publish_final.py <주메뉴>
 | `make_manual.ps1` / `poc/build_manual.py` / `poc/preview_labels.py` | PPT 생성 일괄 / PPT 생성기 / 라벨 검사 미리보기 |
 | `publish_final.py` | 주메뉴 폴더에 `KSPO_SCM_S0211_사용자매뉴얼(<메뉴명>).pptx`로 복사 |
 | `capture_screen.py` / `menu_tree.py` | 단일 화면 캡처 / 메뉴 표(md) → `menu_list.json` |
-| `handover_pack.ps1` | 내부 인계 패키지 zip(모자이크 안 된 원본 제외·이미지 검사) |
-| `publish_github.ps1` | 이 GitHub 저장소로 도구 파일만 올림(8절) |
+| `check_publish.ps1` | push 전 검사: 커밋된 파일에 이미지·PPT·민감 문자열이 없는지(8절) |
+| `HANDOFF.md` / `STATUS.md` / `template_spec.md` | 진행 상황·확정 결정·제약(이어받을 때 기준) / 세부 이력 / 양식 실측 |
+| `menu_list.json` / `menu_tree.md` | 대상 메뉴 목록(메뉴ID·화면ID·경로) |
+| `screens/<화면ID>_<메뉴명>/spec.json` | 화면별 명세(캡처·PPT는 저장소에 없음) |
 | `templates/` | [조회] 버튼 견본(배율별) |
 
 ## 7. 안전 규칙 (반드시)
 - **VDI에서 데이터를 바꾸는 동작 금지**: 저장·삭제·초기화·전송 등. 클릭은 사이드바 메뉴, 탭, [조회], 화면 닫기, 정해진 조회성 버튼만. 팝업은 캡처 후 ×로 닫는다.
 - 사용자가 "멈춰/잠깐"이라고 하면 VDI 입력과 실행 중인 스크립트를 즉시 멈춘다.
-- **운영 화면 원본 캡처는 개인정보 포함** → 모자이크 전 원본은 반출 금지. 이 저장소에는 이미지·PPT·명세를 올리지 않는다.
+- **운영 화면 원본 캡처는 개인정보 포함** → 모자이크 전 원본은 반출 금지. 이 저장소에는 캡처 이미지·PPT를 올리지 않는다.
 - 좌표는 창 1936×1048·배율 75% 실측값이다. 다르면 클릭이 빗나간다(`auto_nav.py` 상단 상수, `vdi_step.py` zoom의 좌표).
 
 ## 8. 형상관리
-- 작업 PC의 로컬 저장소(`main`)는 명세·인계 문서까지 전부 관리한다(이미지·PPT는 `.gitignore`로 제외).
-- GitHub에는 `publish_github.ps1`이 **허용 목록에 있는 도구 파일만** 골라 별도 브랜치(`github`)로 커밋해 올린다. 민감 문자열(기관 도메인·이메일·전화·IP·사용자 경로)이 있으면 올리지 않고 멈춘다.
+- 모든 작업자가 이 저장소 `main` 하나로 작업한다. 캡처·이미지·PPT·`runs/`는 `.gitignore`로 제외(규칙을 풀지 말 것).
+- 문서·코드에 운영 도메인, 이메일, 전화번호, IP, 사용자 폴더 절대경로를 쓰지 않는다.
   ```powershell
-  git add -A; git commit -m "[도구명] 내용"     # 로컬 전체 이력
-  pwsh -File publish_github.ps1 "변경 요약"       # GitHub에는 도구만
+  git pull --rebase                              # 시작 전
+  git add -A; git commit -m "[도구명] 내용"
+  pwsh -File check_publish.ps1                   # 이미지·PPT·민감 문자열 검사, 통과해야
+  git push
   ```
 - 커밋 메시지 앞에 작업 도구를 붙인다: `[claude] …`, `[codex] …`, `[이름] …`.

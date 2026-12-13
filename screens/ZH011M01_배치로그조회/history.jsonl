@@ -1,0 +1,2 @@
+{"time": "2026-12-12T15:13:16", "type": "capture", "run": "20261212_151233", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:42:16", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_151233/screen.png"], "output": "배치로그조회_사용자매뉴얼_20261212_1542.pptx", "slides": 3, "warnings": []}

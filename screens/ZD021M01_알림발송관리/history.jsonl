@@ -1,0 +1,3 @@
+{"time": "2026-12-12T14:25:36", "type": "capture", "run": "20261212_142445", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:05:14", "type": "capture", "run": "20261212_150433", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:42:04", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_150433/screen.png"], "output": "알림발송관리_사용자매뉴얼_20261212_1542.pptx", "slides": 3, "warnings": []}

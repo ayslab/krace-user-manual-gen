@@ -1,0 +1,4 @@
+{"time": "2026-12-12T14:03:55", "type": "capture", "run": "20261212_140312", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T14:45:45", "type": "capture", "run": "20261212_144503", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:00:45", "type": "capture", "run": "20261212_150001", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:39:06", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_150001/screen.png"], "output": "개인정보처리메뉴권한부여현황_사용자매뉴얼_20261212_1539.pptx", "slides": 3, "warnings": []}

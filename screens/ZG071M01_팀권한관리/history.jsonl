@@ -1,0 +1,3 @@
+{"time": "2026-12-12T14:41:06", "type": "capture", "run": "20261212_144018", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T14:56:14", "type": "capture", "run": "20261212_145534", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:38:54", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_145534/screen.png"], "output": "팀권한관리_사용자매뉴얼_20261212_1538.pptx", "slides": 3, "warnings": []}

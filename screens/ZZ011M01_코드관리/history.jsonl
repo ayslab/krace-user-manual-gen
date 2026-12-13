@@ -1,0 +1,2 @@
+{"time": "2026-12-12T15:15:30", "type": "capture", "run": "20261212_151452", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:42:24", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_151452/screen.png"], "output": "코드관리_사용자매뉴얼_20261212_1542.pptx", "slides": 3, "warnings": []}

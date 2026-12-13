@@ -1,0 +1,4 @@
+{"time": "2026-12-12T13:47:18", "type": "capture", "run": "20261212_134644", "mode": "auto_nav", "files": ["screen.png"], "status": "제목 불일치(확인 필요)"}
+{"time": "2026-12-12T14:27:48", "type": "capture", "run": "20261212_142704", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T14:30:37", "type": "capture", "run": "20261212_142957", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:27:46", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_142957/screen.png"], "output": "메뉴관리_사용자매뉴얼_20261212_1527.pptx", "slides": 3, "warnings": []}

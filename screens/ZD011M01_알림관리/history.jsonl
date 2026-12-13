@@ -1,0 +1,8 @@
+{"time": "2026-12-12T14:20:59", "type": "capture", "run": "20261212_142020", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T14:24:00", "type": "capture", "run": "20261212_142326", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:03:44", "type": "capture", "run": "20261212_150315", "mode": "auto_nav", "files": ["screen.png"], "status": "ok"}
+{"time": "2026-12-12T15:42:00", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_150315/screen.png"], "output": "알림관리_사용자매뉴얼_20261212_1542.pptx", "slides": 3, "warnings": []}
+{"at": "20261212_1601", "event": "capture", "note": "수동 단계 재캡처(조회+SMS팝업)"}
+{"time": "2026-12-12T16:04:50", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_1601/popup_sms.png", "captures/20261212_1601/screen.png"], "output": "알림관리_사용자매뉴얼_20261212_1604.pptx", "slides": 5, "warnings": []}
+{"time": "2026-12-12T16:05:05", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_1601/popup_sms.png", "captures/20261212_1601/screen.png"], "output": "알림관리_사용자매뉴얼_20261212_1605.pptx", "slides": 5, "warnings": []}
+{"time": "2026-12-12T16:05:32", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_1601/popup_sms.png", "captures/20261212_1601/screen.png"], "output": "알림관리_사용자매뉴얼_20261212_1605.pptx", "slides": 5, "warnings": []}

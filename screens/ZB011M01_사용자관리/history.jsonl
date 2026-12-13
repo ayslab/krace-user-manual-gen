@@ -1,0 +1,6 @@
+{"time": "2026-12-05T11:11:35", "type": "capture", "run": "20261205_111135", "mode": "single", "files": ["screen.png"], "note": "POC 이관(마스킹·자르기 완료본)"}
+{"time": "2026-12-12T13:15:58", "type": "build", "spec": "spec.json", "captures": ["captures/20261205_111135/screen.png"], "output": "사용자관리_사용자매뉴얼_20261212_1315.pptx", "slides": 3, "warnings": []}
+{"time": "2026-12-12T13:54:06", "type": "capture", "run": "20261212_135044", "mode": "auto_nav", "files": ["screen.png", "tab01.png", "tab02.png", "tab03.png"], "status": "ok"}
+{"time": "2026-12-12T13:59:43", "type": "capture", "run": "20261212_135648", "mode": "auto_nav", "files": ["screen.png", "tab01.png", "tab02.png", "tab03.png"], "status": "ok"}
+{"time": "2026-12-12T14:34:43", "type": "capture", "run": "20261212_143135", "mode": "auto_nav", "files": ["screen.png", "tab01.png", "tab02.png", "tab03.png"], "status": "ok"}
+{"time": "2026-12-12T15:31:21", "type": "build", "spec": "spec.json", "captures": ["captures/20261212_143135/screen.png", "captures/20261212_143135/tab01.png", "captures/20261212_143135/tab02.png", "captures/20261212_143135/tab03.png"], "output": "사용자관리_사용자매뉴얼_20261212_1531.pptx", "slides": 9, "warnings": []}
