@@ -38,7 +38,7 @@
 - 사이드바 메뉴 선택 시 **다른 그룹은 접힘** → 메뉴마다 그룹 펼침 재확인.
 - 조회 로딩 시간 화면마다 다름 → 고정 대기 금지, `detect.wait_stable`.
 - 이 PC는 **Office 문서(pptx)가 주기적으로 자동 삭제**됨(보안 프로그램 추정, 우회 금지). 없어지면 `make_manual.ps1`+`publish_final.py`로 재생성(spec.json·캡처만 있으면 됨).
-- 양식 원본: `~\Downloads\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx` — 없으면 사용자에게 다시 받기.
+- 양식 원본: 저장소 `templates\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx`(생성기는 여기를 먼저, 없으면 `~\Downloads`에서 읽음). 자동 삭제되면 `git restore templates`.
 - PowerPoint/LibreOffice 없음 → PPT 화면 확인은 사용자. Windows OCR은 **powershell.exe(5.1)에서만**(pwsh 7 불가).
 - PowerShell에서 `python -c "..."` 여러 줄은 동작함. 단 `$`·중괄호 주의. 음수 인수는 이름 지정(`-N -4`).
 - 좌표: 창 캡처 1936×1048. 업무 영역 REGION=(224,200,1912,995) → screen.png는 이 영역을 자른 1688×795. 미리보기(폭 1000) 좌표 × 1.688 = 캡처 좌표, 미리보기(창 전체 1000폭) × 1.936 = 창 좌표.
@@ -149,11 +149,11 @@ HANDOFF.md를 먼저 끝까지 읽고 그 기준대로 이어서 진행해줘.
 - **검증 습관**: spec 작성 후 반드시 `make_manual.ps1` 결과의 "겹침/이미지 밖" 메시지와 `_build\preview.png`를 확인, 모자이크 누락은 미리보기를 눈으로 확인.
 
 ### 8-5. 다른 작업자(새 PC)가 이어받을 때 — GitHub에서 내려받아 AI에게 지시
-**저장소에 있는 것**: 코드, 이 문서·STATUS·양식 실측, 메뉴 목록, 화면별 `spec.json`·`history.jsonl`. **없는 것**: 캡처 이미지·PPT(개인정보·재생성 가능 → `.gitignore`), 양식 원본 PPT.
+**저장소에 있는 것**: 코드, 이 문서·STATUS·양식 실측, 메뉴 목록, 화면별 `spec.json`·`history.jsonl`. 양식 원본 PPT(`templates\`), `requirements.txt`. **없는 것**: 캡처 이미지·산출 PPT(개인정보·재생성 가능 → `.gitignore`).
 1. 권한: 저장소 소유자가 GitHub Settings → Collaborators로 초대 → 수락.
 2. `git clone https://github.com/ayslab/krace-user-manual-gen.git` → 그 폴더를 AI 도구(Claude Code·Codex)의 작업 폴더로 연다. AI는 `AGENTS.md`/`CLAUDE.md`를 자동으로 읽고 첫 응답에 이어받기 안내를 보여준다.
-3. 양식 원본 `KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx`를 **자기 `~\Downloads`**에 둔다(`poc/build_manual.py`가 거기서 읽음. 프로젝트 담당자에게 받음).
-4. 설치: Python 3 + `pip install pillow python-pptx`, PowerShell 7(`pwsh`), Windows 한국어 OCR(설정 → 언어 → 한국어 추가 시 함께 설치). 확인: `powershell.exe -File ocr.ps1 -Path templates\query_btn.png`가 오류 없이 JSON을 내면 됨.
+3. 양식 원본은 저장소 `templates\`에 있다(따로 받을 것 없음).
+4. 설치: Python 3 + `pip install -r requirements.txt`, PowerShell 7(`pwsh`), Windows 한국어 OCR(설정 → 언어 → 한국어 추가 시 함께 설치). 확인: `powershell.exe -File ocr.ps1 -Path templates\query_btn.png`가 오류 없이 JSON을 내면 됨.
 5. **Horizon 창 크기 1936×1048 확인**: `python vdi_step.py cap t` 출력의 크기가 `(1936, 1048)`이어야 한다. 모든 클릭 좌표·업무영역(3절)·배율 아이콘 위치가 이 크기 실측값이다. 다르면 창 크기/모니터 배율을 맞추거나, 좌표를 다시 재야 한다(`auto_nav.py` 상단 상수, `vdi_step.py` zoom의 ICON·BLANK).
 6. `python vdi_step.py zoom`으로 VDI 배율 75% → "→ OK".
 7. **캡처가 없으므로** 기존 화면 PPT를 고치려면 그 화면을 먼저 다시 캡처한다(`python auto_nav.py <주메뉴> <메뉴ID>`) → 새 회차 기준으로 spec의 `capture`·라벨 위치(`pbox`) 확인 → `make_manual.ps1` → `publish_final.py`. 새 주메뉴는 5절 그대로.

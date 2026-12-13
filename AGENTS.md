@@ -5,7 +5,7 @@
 ## 1. 세션 시작 시 (첫 응답 전에)
 1. `HANDOFF.md`를 끝까지 읽는다(진행 상황·확정 결정·제약의 기준).
 2. `git pull --rebase`, `git status`, `git log --oneline -5`로 다른 작업자(사람·다른 AI)의 최근 작업·커밋 안 된 변경을 확인한다.
-3. 환경 점검(사용자에게 묻기 전에 직접): `~\Downloads\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx` 존재, `python -c "import pptx, PIL"`,
+3. 환경 점검(사용자에게 묻기 전에 직접): `templates\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx` 존재(없으면 `git restore templates` — 일부 PC는 Office 문서를 자동 삭제), 패키지 없으면 `pip install -r requirements.txt`,
    `powershell.exe -NoProfile -File ocr.ps1 -Path templates\query_btn.png`(JSON 출력). 캡처 이미지는 저장소에 없으므로 기존 화면을 고칠 땐 다시 캡처해야 한다(HANDOFF 8-5절 7번).
 4. **첫 응답은 아래 안내 형식으로** 사용자에게 보여준다(한국어, 짧게):
    ```

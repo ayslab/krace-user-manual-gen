@@ -17,7 +17,11 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Cm, Pt
 
-TEMPLATE = Path.home() / "Downloads" / "KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx"
+TEMPLATE_NAME = "KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx"
+# 저장소 templates/ 우선, 없으면 ~/Downloads (이 PC는 Office 문서가 자동 삭제될 수 있음 → git restore로 복구)
+TEMPLATE = next((p for p in (Path(__file__).resolve().parent.parent / "templates" / TEMPLATE_NAME,
+                             Path.home() / "Downloads" / TEMPLATE_NAME) if p.exists()),
+                Path(__file__).resolve().parent.parent / "templates" / TEMPLATE_NAME)
 LAYOUT = "GENERAL"
 AREA = (0.93, 3.56, 25.65, 11.62)      # 캡처 그림 영역 x, y, w, h
 LABEL_D = 0.53                         # 캡처 위 번호 라벨 지름
@@ -222,7 +226,7 @@ def main():
         base / "output" / f"{spec['screen_name']}_사용자매뉴얼_{now:%Y%m%d_%H%M}.pptx"
     out.parent.mkdir(exist_ok=True)
     if not TEMPLATE.exists():
-        sys.exit(f"양식 원본이 없습니다(자동 삭제됐을 수 있음). 다시 받아 주세요: {TEMPLATE}")
+        sys.exit(f"양식 원본이 없습니다(자동 삭제됐을 수 있음). 'git restore templates' 로 복구: {TEMPLATE}")
     prs = Presentation(str(TEMPLATE))
     clear_slides(prs)
     name = spec["screen_name"]

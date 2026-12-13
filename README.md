@@ -5,7 +5,7 @@ AI(Claude/Codex 등)가 캡처를 판독해 쓴 명세(`spec.json`)로 양식 PP
 
 > **이어받는 법**: 이 저장소를 내려받고, 그 폴더를 AI 도구(Claude Code·Codex)로 열어 지시하면 된다.
 > AI는 `AGENTS.md`를 자동으로 읽고 `HANDOFF.md`(진행 상황·확정 결정·제약)를 기준으로 이어서 작업한다.
-> 운영 화면 캡처·PPT는 개인정보 때문에 저장소에 없다 — 필요한 화면은 AI가 VDI에서 다시 캡처한다. 양식 원본 PPT는 담당자에게 받는다.
+> 운영 화면 캡처·PPT는 개인정보 때문에 저장소에 없다 — 필요한 화면은 AI가 VDI에서 다시 캡처한다. 양식 원본 PPT·Python 패키지 목록도 저장소에 있다.
 
 ## 1. 결과물 형태
 화면 하나당 PPT 3장(양식의 GENERAL 레이아웃):
@@ -29,12 +29,12 @@ AI가 캡처를 보고 spec.json 작성(설명 문장 + 라벨 위치)
 ## 3. 필요 환경 (Windows)
 | 항목 | 내용 |
 |---|---|
-| Python 3 | `pip install pillow python-pptx` |
+| Python 3 | `pip install -r requirements.txt` (pillow, python-pptx) |
 | PowerShell 7 (`pwsh`) | 스크립트 실행 |
 | Windows PowerShell 5.1 (`powershell.exe`) | OCR 전용(pwsh 7에서는 WinRT OCR 로드 실패) |
 | Windows 한국어 OCR | 설정 → 언어 → 한국어 추가. 확인: `powershell.exe -NoProfile -File ocr.ps1 -Path templates\query_btn.png` 가 JSON 출력 |
 | VMware Horizon 클라이언트 | 업무시스템이 열린 VDI 창. **창 크기 1936×1048 기준으로 좌표를 실측**했다 |
-| 양식 원본 PPT | `~\Downloads\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx` (저장소에 없음 — 담당자에게 받아 이 위치에 둠) |
+| 양식 원본 PPT | 저장소 `templates\KSPO_SCM_S0211_사용자매뉴얼_탬플릿.pptx`에 포함(없으면 `git restore templates`) |
 | AI 도구 | 이미지 판독 + 이 PC에서 명령 실행이 가능한 것(Claude Code, Codex 등) |
 
 PowerPoint 없이도 동작한다(검증은 `_build\preview.png` 미리보기로).
